@@ -1,0 +1,202 @@
+Question 1:
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: CounterPage(),
+    );
+  }
+}
+
+class CounterPage extends StatefulWidget {
+  const CounterPage({super.key});
+  @override
+  State<CounterPage> createState() => _CounterPageState();
+}
+
+class _CounterPageState extends State<CounterPage> {
+  int value = 0;
+  void increase() {
+    setState(() {
+      value += 10;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Counter")),
+      body: Center(
+        child: Text(
+          "$value",
+          style: TextStyle(fontSize: 40),
+        ),
+      ),
+      floatingActionButton: ElevatedButton(
+        onPressed: increase,
+        child: Text("Add 10"),
+      ),
+    );
+  }
+}
+
+Question 2:
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _index = 0;
+  final pages = [CounterPage(), ListPage()];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: pages[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.add), label: "Counter"),
+          BottomNavigationBarItem(icon: Icon(Icons.list), label: "List Task"),
+        ],
+      ),
+    );
+  }
+}
+
+class CounterPage extends StatefulWidget {
+  const CounterPage({super.key});
+  @override
+  State<CounterPage> createState() => _CounterPageState();
+}
+
+class _CounterPageState extends State<CounterPage> {
+  int value = 0;
+  void increase() {
+    setState(() {
+      value += 10;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Counter")),
+      body: Center(
+        child: Text(
+          "$value",
+          style: TextStyle(fontSize: 40),
+        ),
+      ),
+      floatingActionButton: ElevatedButton(
+        onPressed: increase,
+        child: Text("Add 10"),
+      ),
+    );
+  }
+}
+
+class ListPage extends StatefulWidget {
+  const ListPage({super.key});
+  @override
+  State<ListPage> createState() => _ListPageState();
+}
+
+class _ListPageState extends State<ListPage> {
+  final controller = TextEditingController();
+  final numbers = <int>[];
+  String result = "";
+
+  void addNumber() {
+    if (controller.text.isEmpty) return;
+    int n = int.parse(controller.text);
+    if (numbers.length < 6) {
+      numbers.add(n);
+    }
+    controller.clear();
+    if (numbers.length == 6) calculate();
+    setState(() {});
+  }
+
+  void calculate() {
+    int sumOdd = 0;
+    for (var n in numbers) {
+      if (n.isOdd) sumOdd += n;
+    }
+    int smallest = numbers[0];
+    for (var n in numbers) {
+      if (n < smallest) smallest = n;
+    }
+    result =
+    "Numbers: $numbers\nSum of odd numbers: $sumOdd\nSmallest number: $smallest";
+  }
+
+  void reset() {
+    numbers.clear();
+    result = "";
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("List & Conditions")),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(
+              controller: controller,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                hintText: "Enter an integer",
+                border: OutlineInputBorder(),
+              ),
+              onSubmitted: (_) => addNumber(),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: addNumber,
+              child: Text("Add Number"),
+            ),
+            const SizedBox(height: 20),
+            if (numbers.isNotEmpty)
+              Text("Entered: $numbers", style: TextStyle(fontSize: 16)),
+            const SizedBox(height: 20),
+            if (result.isNotEmpty)
+              Text(result, style: TextStyle(fontSize: 18)),
+            const Spacer(),
+            ElevatedButton(
+              onPressed: reset,
+              child: Text("Reset"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
